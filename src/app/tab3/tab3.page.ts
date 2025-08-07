@@ -17,19 +17,19 @@ export class Tab3Page {
   constructor(private alertController: AlertController) {}
 
   openEmail() {
-    window.open('mailto:jhon@email.com');
+    window.open('mailto:jhon437699@gmail.com');
   }
 
   openPhone() {
-    window.open('tel:+15551234567');
+    window.open('tel:+18293964502');
   }
 
   openLinkedIn() {
-    window.open('https://linkedin.com/in/jhon', '_blank');
+    window.open('https://linkedin.com/in/jhon-medina', '_blank');
   }
 
   openGitHub() {
-    window.open('https://github.com/jhon', '_blank');
+    window.open('https://github.com/jhon-medina', '_blank');
   }
 
   async sendMessage() {

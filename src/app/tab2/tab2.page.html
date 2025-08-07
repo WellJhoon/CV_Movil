@@ -16,10 +16,10 @@
   <div class="skills-container">
     <ion-card>
       <ion-card-header>
-        <ion-card-title>Lenguajes de Programación</ion-card-title>
+        <ion-card-title>Frontend</ion-card-title>
       </ion-card-header>
       <ion-card-content>
-        <div class="skill-item" *ngFor="let skill of programmingSkills">
+        <div class="skill-item" *ngFor="let skill of frontendSkills">
           <div class="skill-info">
             <span class="skill-name">{{ skill.name }}</span>
             <span class="skill-level">{{ skill.level }}%</span>
@@ -31,10 +31,25 @@
 
     <ion-card>
       <ion-card-header>
-        <ion-card-title>Frameworks & Tecnologías</ion-card-title>
+        <ion-card-title>Backend</ion-card-title>
       </ion-card-header>
       <ion-card-content>
-        <div class="skill-item" *ngFor="let skill of frameworkSkills">
+        <div class="skill-item" *ngFor="let skill of backendSkills">
+          <div class="skill-info">
+            <span class="skill-name">{{ skill.name }}</span>
+            <span class="skill-level">{{ skill.level }}%</span>
+          </div>
+          <ion-progress-bar [value]="skill.level / 100" [color]="skill.color"></ion-progress-bar>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Base de Datos</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="skill-item" *ngFor="let skill of databaseSkills">
           <div class="skill-info">
             <span class="skill-name">{{ skill.name }}</span>
             <span class="skill-level">{{ skill.level }}%</span>
@@ -53,6 +68,23 @@
           <ion-icon [name]="tool.icon"></ion-icon>
           <ion-label>{{ tool.name }}</ion-label>
         </ion-chip>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Certificaciones</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item *ngFor="let cert of certifications">
+            <ion-icon name="ribbon" slot="start" color="warning"></ion-icon>
+            <ion-label>
+              <h3>{{ cert.name }}</h3>
+              <p>{{ cert.provider }} | {{ cert.year }}</p>
+            </ion-label>
+          </ion-item>
+        </ion-list>
       </ion-card-content>
     </ion-card>
   </div>
