@@ -1,7 +1,7 @@
 <ion-header>
-  <ion-toolbar>
+  <ion-toolbar color="secondary">
     <ion-title>
-      Photo Gallery
+      Habilidades
     </ion-title>
   </ion-toolbar>
 </ion-header>
@@ -9,21 +9,51 @@
 <ion-content>
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Photo Gallery</ion-title>
+      <ion-title size="large">Habilidades</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <ion-grid>
-    <ion-row>
-    <ion-col size="6" *ngFor="let photo of photoService.photos; index as position">
-      <ion-img [src]="photo.webviewPath" (click)="showActionSheet(photo, position)"></ion-img>
-    </ion-col>
-    </ion-row>
-  </ion-grid>
+  <div class="skills-container">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Lenguajes de Programación</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="skill-item" *ngFor="let skill of programmingSkills">
+          <div class="skill-info">
+            <span class="skill-name">{{ skill.name }}</span>
+            <span class="skill-level">{{ skill.level }}%</span>
+          </div>
+          <ion-progress-bar [value]="skill.level / 100" [color]="skill.color"></ion-progress-bar>
+        </div>
+      </ion-card-content>
+    </ion-card>
 
-  <ion-fab vertical="bottom" horizontal="center" slot="fixed">
-    <ion-fab-button (click)="photoService.addNewToGallery()">
-      <ion-icon name="camera"></ion-icon>
-    </ion-fab-button>
-  </ion-fab>
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Frameworks & Tecnologías</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="skill-item" *ngFor="let skill of frameworkSkills">
+          <div class="skill-info">
+            <span class="skill-name">{{ skill.name }}</span>
+            <span class="skill-level">{{ skill.level }}%</span>
+          </div>
+          <ion-progress-bar [value]="skill.level / 100" [color]="skill.color"></ion-progress-bar>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Herramientas</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-chip *ngFor="let tool of tools" color="tertiary">
+          <ion-icon [name]="tool.icon"></ion-icon>
+          <ion-label>{{ tool.name }}</ion-label>
+        </ion-chip>
+      </ion-card-content>
+    </ion-card>
+  </div>
 </ion-content>

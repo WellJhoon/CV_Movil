@@ -1,6 +1,4 @@
 import { Component } from '@angular/core';
-import { ActionSheetController } from '@ionic/angular';
-import { UserPhoto, PhotoService } from '../services/photo.service';
 
 @Component({
   selector: 'app-tab2',
@@ -9,31 +7,30 @@ import { UserPhoto, PhotoService } from '../services/photo.service';
 })
 export class Tab2Page {
 
-  constructor(public photoService: PhotoService, public actionSheetController: ActionSheetController) {}
+  programmingSkills = [
+    { name: 'JavaScript', level: 90, color: 'warning' },
+    { name: 'TypeScript', level: 85, color: 'primary' },
+    { name: 'Python', level: 80, color: 'success' },
+    { name: 'Java', level: 75, color: 'danger' },
+    { name: 'C#', level: 70, color: 'secondary' }
+  ];
 
-  async ngOnInit() {
-    await this.photoService.loadSaved();
-  }
+  frameworkSkills = [
+    { name: 'Angular', level: 85, color: 'danger' },
+    { name: 'Ionic', level: 80, color: 'primary' },
+    { name: 'React', level: 75, color: 'tertiary' },
+    { name: 'Node.js', level: 80, color: 'success' },
+    { name: 'Express', level: 75, color: 'dark' }
+  ];
 
-  public async showActionSheet(photo: UserPhoto, position: number) {
-    const actionSheet = await this.actionSheetController.create({
-      header: 'Photos',
-      buttons: [{
-        text: 'Delete',
-        role: 'destructive',
-        icon: 'trash',
-        handler: () => {
-          this.photoService.deletePicture(photo, position);
-        }
-      }, {
-        text: 'Cancel',
-        icon: 'close',
-        role: 'cancel',
-        handler: () => {
-          // Nothing to do, action sheet is automatically closed
-         }
-      }]
-    });
-    await actionSheet.present();
-  }
+  tools = [
+    { name: 'Git', icon: 'git-branch' },
+    { name: 'VS Code', icon: 'code-slash' },
+    { name: 'Docker', icon: 'cube' },
+    { name: 'AWS', icon: 'cloud' },
+    { name: 'Firebase', icon: 'flame' },
+    { name: 'MongoDB', icon: 'leaf' }
+  ];
+
+  constructor() {}
 }

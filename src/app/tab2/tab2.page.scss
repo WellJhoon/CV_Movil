@@ -1,3 +1,36 @@
-ion-content ion-toolbar {
-  --background: translucent;
+.skills-container {
+  padding: 20px;
+}
+
+.skill-item {
+  margin-bottom: 16px;
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.skill-name {
+  font-weight: 500;
+  color: var(--ion-color-dark);
+}
+
+.skill-level {
+  color: var(--ion-color-medium);
+  font-size: 0.9rem;
+}
+
+ion-progress-bar {
+  height: 8px;
+  border-radius: 4px;
+}
+
+ion-chip {
+  margin: 4px;
+}
+
+ion-card {
+  margin: 16px 0;
 }
